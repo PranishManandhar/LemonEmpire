@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://d3ox7d5tou31m"]
+
+[ext_resource type="PackedScene" uid="uid://c0ijg0ww1ngcd" path="res://main_screen.tscn" id="1_80nbo"]
+
+[node name="Game" type="Node2D" unique_id=1638060614 groups=["persists"]]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1012998295]
+
+[node name="Main screen" parent="Camera2D" unique_id=750061122 instance=ExtResource("1_80nbo")]
+offset_left = -1152.0
+offset_top = -659.0
+offset_right = -1056.0
+offset_bottom = -563.0
+metadata/_edit_use_anchors_ = true

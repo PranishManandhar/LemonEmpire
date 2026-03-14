@@ -1,0 +1,224 @@
+[gd_scene format=3 uid="uid://c0ijg0ww1ngcd"]
+
+[ext_resource type="Script" uid="uid://djotalvurll4m" path="res://scripts/GameManager.gd" id="1_tjn2e"]
+[ext_resource type="Texture2D" uid="uid://c42kutghw8ugt" path="res://assets/auto.png" id="2_w0p2i"]
+[ext_resource type="Texture2D" uid="uid://cjweiht5340d8" path="res://assets/gear.png" id="3_7a4el"]
+[ext_resource type="Script" uid="uid://c2hj6heas6qe8" path="res://settings.gd" id="4_kwhh3"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_0hkt3"]
+font_size = 70
+
+[sub_resource type="LabelSettings" id="LabelSettings_tjn2e"]
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_kwhh3"]
+font_size = 36
+
+[sub_resource type="LabelSettings" id="LabelSettings_7a4el"]
+font_size = 25
+
+[sub_resource type="LabelSettings" id="LabelSettings_4sclt"]
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_ywh4s"]
+font_size = 20
+
+[node name="Main screen" type="Control" unique_id=750061122 node_paths=PackedStringArray("Coin_button", "Coin_label", "button_text", "upgrade_cost_label", "upgrade2_button", "level_label", "auto_power_label", "nextAutoLevelLabel") groups=["maingame"]]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 28.0
+offset_top = -22.0
+offset_right = 124.0
+offset_bottom = 74.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tjn2e")
+Coin_button = NodePath("CanvasLayer/Click button")
+Coin_label = NodePath("CanvasLayer/CoinLabel")
+button_text = NodePath("CanvasLayer/Click button/Label")
+upgrade_cost_label = NodePath("CanvasLayer/upgrades/upgrade1/upgrade_cost_label")
+upgrade2_button = NodePath("CanvasLayer/upgrades/upgrade2")
+level_label = NodePath("CanvasLayer/Level")
+auto_power_label = NodePath("CanvasLayer/Auto panel/Auto Power")
+nextAutoLevelLabel = NodePath("CanvasLayer/Auto panel/nextAutoLevel")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=365129064]
+
+[node name="CoinLabel" type="Label" parent="CanvasLayer" unique_id=762545098]
+offset_left = 490.0
+offset_top = 146.0
+offset_right = 604.0
+offset_bottom = 341.0
+text = "0
+"
+label_settings = SubResource("LabelSettings_0hkt3")
+autowrap_mode = 2
+
+[node name="Click button" type="Button" parent="CanvasLayer" unique_id=611776047]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -113.0
+offset_top = -53.0
+offset_right = 56.0
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Click button" unique_id=1749897252]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4972299
+anchor_top = 0.8377193
+anchor_right = 0.4972299
+anchor_bottom = 0.8377193
+offset_left = -86.031876
+offset_top = -65.01755
+offset_right = 84.96813
+offset_bottom = 21.982452
+grow_horizontal = 2
+grow_vertical = 2
+text = "Click
+"
+label_settings = SubResource("LabelSettings_tjn2e")
+horizontal_alignment = 1
+vertical_alignment = 3
+autowrap_mode = 2
+
+[node name="Level" type="Label" parent="CanvasLayer" unique_id=2010815682]
+offset_left = 77.0
+offset_right = 302.0
+offset_bottom = 86.0
+text = "Level: 0"
+label_settings = SubResource("LabelSettings_kwhh3")
+
+[node name="upgrades" type="GridContainer" parent="CanvasLayer" unique_id=1923627083]
+anchors_preset = -1
+anchor_left = -6.15625
+anchor_top = 2.4583333
+anchor_right = -5.9375
+anchor_bottom = 2.6929011
+offset_left = 7094.0
+offset_top = -1105.0
+offset_right = 7038.0
+offset_bottom = -1161.0
+columns = 4
+metadata/_edit_use_anchors_ = true
+
+[node name="upgrade1" type="Button" parent="CanvasLayer/upgrades" unique_id=1737057240]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+autowrap_mode = 2
+
+[node name="upgrade_cost_label" type="Label" parent="CanvasLayer/upgrades/upgrade1" unique_id=142346845]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -48.0
+offset_right = 48.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "option"
+label_settings = SubResource("LabelSettings_7a4el")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="upgrade2" type="Button" parent="CanvasLayer/upgrades" unique_id=127604788]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+icon = ExtResource("2_w0p2i")
+autowrap_mode = 2
+expand_icon = true
+
+[node name="Auto panel" type="Panel" parent="CanvasLayer" unique_id=465759587]
+offset_left = 859.0
+offset_top = 14.0
+offset_right = 1140.0
+offset_bottom = 110.0
+
+[node name="Auto Power" type="Label" parent="CanvasLayer/Auto panel" unique_id=2019198482]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 9.0
+offset_right = 271.0
+offset_bottom = 64.0
+text = "AutoPower:0"
+label_settings = SubResource("LabelSettings_4sclt")
+
+[node name="nextAutoLevel" type="Label" parent="CanvasLayer/Auto panel" unique_id=1387044246]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 48.0
+offset_right = 217.0
+offset_bottom = 79.0
+text = "Next upgrade at 5"
+
+[node name="settings" type="Button" parent="CanvasLayer" unique_id=375640208 node_paths=PackedStringArray("settings_panel") groups=["settings"]]
+offset_left = 8.0
+offset_top = 5.0
+offset_right = 64.37024
+offset_bottom = 62.59781
+scale = Vector2(0.99343204, 0.98962104)
+icon = ExtResource("3_7a4el")
+expand_icon = true
+script = ExtResource("4_kwhh3")
+settings_panel = NodePath("Panel")
+
+[node name="Panel" type="Panel" parent="CanvasLayer/settings" unique_id=1987377198]
+visible = false
+layout_mode = 0
+offset_left = 125.826416
+offset_top = 86.90195
+offset_right = 1053.9221
+offset_bottom = 508.2754
+
+[node name="save" type="Button" parent="CanvasLayer/settings/Panel" unique_id=985854132]
+layout_mode = 0
+offset_left = 681.4759
+offset_top = 170.77245
+offset_right = 851.5932
+offset_bottom = 241.50659
+text = "save"
+
+[node name="load" type="Button" parent="CanvasLayer/settings/Panel" unique_id=1267730944]
+layout_mode = 0
+offset_left = 681.4759
+offset_top = 252.62195
+offset_right = 851.5932
+offset_bottom = 323.35608
+text = "load"
+
+[node name="warning" type="Label" parent="CanvasLayer" unique_id=1925270367]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -51.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+text = "*Please save your game manually for the time being auto save feature has not been implemented*"
+label_settings = SubResource("LabelSettings_ywh4s")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="CanvasLayer/Click button" to="." method="_on_click_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/upgrades/upgrade1" to="." method="_on_upgrade_1_pressed"]
+[connection signal="pressed" from="CanvasLayer/upgrades/upgrade2" to="." method="_on_upgrade_2_pressed"]
+[connection signal="pressed" from="CanvasLayer/settings" to="CanvasLayer/settings" method="_on_settings_btn_pressed"]
+[connection signal="pressed" from="CanvasLayer/settings/Panel/save" to="CanvasLayer/settings" method="_on_save_pressed"]
+[connection signal="pressed" from="CanvasLayer/settings/Panel/load" to="CanvasLayer/settings" method="_on_load_pressed"]
